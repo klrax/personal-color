@@ -1,0 +1,24 @@
+diff --git a/node_modules/@shopify/react-native-skia/cpp/api/JsiSkSurfaceFactory.h b/node_modules/@shopify/react-native-skia/cpp/api/JsiSkSurfaceFactory.h
+index aad9442..c7185f1 100644
+--- a/node_modules/@shopify/react-native-skia/cpp/api/JsiSkSurfaceFactory.h
++++ b/node_modules/@shopify/react-native-skia/cpp/api/JsiSkSurfaceFactory.h
+@@ -13,6 +13,7 @@
+ #pragma clang diagnostic ignored "-Wdocumentation"
+ 
+ #include "include/core/SkSurface.h"
++#include "include/core/SkColorSpace.h"
+ 
+ #pragma clang diagnostic pop
+ 
+@@ -25,7 +26,10 @@ public:
+   JSI_HOST_FUNCTION(Make) {
+     auto width = static_cast<int>(arguments[0].asNumber());
+     auto height = static_cast<int>(arguments[1].asNumber());
+-    auto imageInfo = SkImageInfo::MakeN32Premul(width, height);
++    // sRGB surface (personal-color-app patch): drawing a Display P3 (or any tagged) image onto it
++    // converts the colors to sRGB, as CanvasKit's surfaces do. Without a color space, Skia copies
++    // the pixel numbers unconverted.
++    auto imageInfo = SkImageInfo::MakeN32Premul(width, height, SkColorSpace::MakeSRGB());
+     auto surface = SkSurfaces::Raster(imageInfo);
+     if (surface == nullptr) {
+       return jsi::Value::null();

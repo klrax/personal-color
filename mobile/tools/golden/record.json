@@ -1,0 +1,8 @@
+{
+  "note": "The golden export this test was written against (A2, 2026-10-13). golden.json stays local; only this record is committed (spec section 8).",
+  "goldenJsonSha256": "e56ba638744a0c2ef53b2fcc3fd91a703c8fb6dcd3bf4d0d53fb69a16e34a7b5",
+  "prototypeCommit": "d8155c573150a77482649104358bc288bdf4937d",
+  "prototypeTag": "golden-v1",
+  "exportedAt": "2026-10-13T01:41:58.619Z",
+  "photos": 23
+}

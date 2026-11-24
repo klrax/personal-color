@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "Personal Color",
+    "slug": "personal-color-app",
+    "scheme": "personalcolor",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.eucaly.personalcolor",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "Personal Color uses the camera to take your selfie. It's analyzed on your device."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "dev.eucaly.personalcolor",
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "react-native-fast-tflite",
+      "expo-router"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "65aa07aa-07f1-4e09-a98f-7b5024809e90"
+      }
+    },
+    "owner": "eucaly.dev",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

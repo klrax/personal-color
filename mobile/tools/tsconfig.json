@@ -1,0 +1,10 @@
+{
+  // Dev-only tools (Mac model runner, golden refit): Node types on top of the app's settings. App
+  // files they import are checked with these settings too.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["jest", "node"]
+  },
+  "include": ["**/*.ts"],
+  "exclude": []
+}
